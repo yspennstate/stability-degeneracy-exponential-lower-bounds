@@ -1,0 +1,310 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\loc}{\ell}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Exponential lower bounds for stability degeneracy]{Exponential lower bounds for the stability version of degeneracy}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C35, 05C80, 05C75}
+\keywords{induced subdivisions, local independence number, degeneracy, stability, random bipartite graphs, golden ratio}
+
+\begin{document}
+
+\begin{abstract}
+Let $\mathcal{C}_t$ be the class of nonempty finite simple graphs containing neither an induced $K_{t, t}$ nor an induced proper subdivision of $K_t$ (equivalently, no induced subdivision of the $1$-subdivision of $K_t$). Define $C(t) = \sup_{G \in \mathcal{C}_t} \min_{v \in V(G)} \alpha(G[N(v)])$ in $\mathbb{Z}_{\ge 0} \cup \{\infty\}$, the stability analogue of degeneracy posed at the 2026 Barbados Graph Theory Workshop. Using random bipartite graphs $G(m, m, p)$ at the golden-ratio density $p = \varphi^{-2}$ ($\varphi = (1 + \sqrt{5}) / 2$), we prove $C(t) \ge \lceil \lfloor \varphi^t / 16 \rfloor / (2 \varphi^2) \rceil$ for all $t \ge 18$, ruling out any polynomial upper bound in $t$. At $p = 1/2$, we also obtain $C(t) \ge \lceil t 2^{\lfloor t / 2 \rfloor} / 12 \rceil$ for all $t \ge 16$, together with the exact value $C(2) = 1$, the deterministic blow-up bound $C(t) \ge 2 t - 2$ for $t \ge 3$, and clique-blow-up invariance. Whether $C(t)$ is finite for $t \ge 3$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+All graphs considered here are finite and simple. A \emph{proper subdivision} of $K_t$ is obtained by replacing each of the $\binom{t}{2}$ edges of $K_t$ with a path of length at least $2$ whose internal vertices are pairwise disjoint; equivalently, it is a subdivision of the $1$-subdivision of $K_t$. Every proper subdivision of $K_t$ has at least $k_0(t) = t + \binom{t}{2} = t(t + 1) / 2$ vertices. Let $\C_t$ be the class of nonempty graphs containing neither an induced $K_{t, t}$ nor an induced proper subdivision of $K_t$. For any nonempty graph $G$, write
+\[
+\loc(G) = \min_{v \in V(G)} \alpha\bigl(G[N_G(v)]\bigr)
+\]
+for the minimum neighborhood independence number, and set $C(t) = \sup_{G \in \C_t} \loc(G) \in \mathbb{Z}_{\ge 0} \cup \{\infty\}$ (with $C(1) = 0$, since $\C_1 = \varnothing$).
+
+K\"uhn and Osthus~\cite{KO2004} proved that graphs excluding a subgraph $K_{s, s}$ and all induced subdivisions of a fixed graph $H$ have bounded average degree, a line of work refined quantitatively by Gir\~ao and Hunter~\cite[Theorem~1.2]{GH2025}, Hunter, Milojevi\'c, Sudakov, and Tomon~\cite[Theorem~1.7]{HMST2025}, and Hunter, Milojevi\'c, Morawski, and Sudakov~\cite[Theorems~1.1--1.2]{HMMS2026}. Related degree-boundedness, degeneracy, coloring, and pure-pair results appear in~\cite{DM2024,BonamyDeg2021,BonamyColor2018} and~\cite{DI2022,CSSS2020}. Because every complete graph $K_n$ lies in $\C_t$, minimum degree cannot be bounded independently of the clique number $\omega(G)$ (indeed~\cite{GH2025} yields a bound of the form $\omega(G)^{d(t)}$). Problem~4 of the 2026 Barbados Graph Theory Workshop~\cite{Barbados2026} asks for the stability analogue: whether $C(t) < \infty$ for every $t \ge 2$, bounding $\loc(G)$ independently of $\omega(G)$.
+
+Notice that for every bipartite graph $G$, every open neighborhood is independent, so
+\begin{equation}\label{eq:biplocal}
+\loc(G) = \delta(G).
+\end{equation}
+Although K\"uhn--Osthus~\cite{KO2004} already implies that $\sup\{\loc(G) : G \in \C_t \text{ bipartite}\} < \infty$ for each fixed $t$, that result does not control the dependence on $t$. Similarly, the polynomial-in-$s$ bounds of~\cite{GH2025,HMST2025,HMMS2026} hold for fixed $H$ as the biclique size $s$ grows, not uniformly in $t$ when both the biclique and subdivision parameter equal $t$, and therefore do not rule out rapid exponential growth of $C(t)$. Here we prove explicit exponential lower bounds on $C(t)$ with golden-ratio base $\ph = (1 + \sqrt{5}) / 2$ (and dyadic base $\sqrt{2}$ for smaller $t \ge 16$), alongside small-$t$ exact and deterministic bounds.
+
+\begin{theorem}[Golden-ratio exponential lower bound]\label{thm:golden}
+Let $\ph = (1 + \sqrt{5}) / 2$. For every integer $t \ge 18$, there exists a bipartite graph $G \in \C_t$ with parts of size $m = \lfloor \ph^t / 16 \rfloor$ and minimum degree at least $\lceil m / (2 \ph^2) \rceil$. Consequently,
+\begin{equation}\label{eq:golden}
+C(t) \ge \left\lceil \frac{\lfloor \ph^t / 16 \rfloor}{2 \ph^2} \right\rceil \qquad (t \ge 18), \qquad \liminf_{t \to \infty} C(t)^{1 / t} \ge \ph.
+\end{equation}
+In particular, no polynomial $A t^d$ ($A > 0$, $d \ge 0$) bounds $C(t)$ for all $t$.
+\end{theorem}
+
+\begin{theorem}[Dyadic lower bound]\label{thm:binary}
+For every integer $t \ge 16$, there exists a bipartite graph $G \in \C_t$ with parts of size $m = t 2^{\lfloor t / 2 \rfloor - 2}$ and minimum degree at least $\lceil m / 3 \rceil$. Consequently,
+\begin{equation}\label{eq:dyadic}
+C(t) \ge \left\lceil \frac{t 2^{\lfloor t / 2 \rfloor}}{12} \right\rceil \qquad (t \ge 16).
+\end{equation}
+\end{theorem}
+
+Intuitively, why does the golden ratio $\ph = (1 + \sqrt{5}) / 2$ emerge naturally as the growth base? Inside a random bipartite graph $G(m, m, p)$ with $p \le 1/2$ and $q = 1 - p$, avoiding $K_{t, t}$ requires $m^{2 t} p^{t^2} \ll 1$, limiting $m$ to $O(p^{-t / 2})$. Simultaneously, any induced proper subdivision of $K_t$ on $k \ge k_0(t)$ vertices has bipartition sizes $a, b \ge t$ (Lemma~\ref{lem:parts}), forcing at least $a b \ge t(k - t)$ prescribed cross pairs; since $p \le q$, each prescribed cross pair holds with probability at most $q$, limiting $m$ to $O(q^{-t})$ so that $4 m q^t < 1$. Balancing the two exponential ceilings $p^{-1/2} = q^{-1} = (1 - p)^{-1}$ gives $1 - p = \sqrt{p}$, whose unique solution is $p = \ph^{-2}$ and $p^{-1/2} = q^{-1} = \ph$. Figure~\ref{fig:bounds} compares Theorems~\ref{thm:golden} and~\ref{thm:binary} with the linear bound of Proposition~\ref{prop:small}, and Table~\ref{tab:notation} summarizes the notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.24\textwidth}p{.70\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\C_t, \loc(G), C(t)$ & Excluded-subgraph class, $\min_v \alpha(G[N_G(v)])$, and $\sup_{G \in \C_t} \loc(G)$ \\
+$k_0(t), G(m, m, p)$ & Minimum proper-subdivision order $t + \binom{t}{2}$ and random bipartite graph \\
+$p, q, r$ & Edge probability ($p \le 1/2$), nonedge probability $q = 1 - p$, and $r = 4 m q^t$ \\
+$\ph, L_t$ & Golden ratio $(1 + \sqrt{5}) / 2$ and Lucas numbers ($L_0 = 2, L_1 = 1$) \\
+$B_r, G[K_2]$ & Independent $C_5$ blow-up with blocks of size $r$, and $K_2$ clique blow-up \\
+$B_K, B_S, B_D, U$ & Biclique, subdivision, degree, and total bad-event upper bounds ($U = B_K + B_S + B_D$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_exponential_lower_bounds_comparison.pdf}
+\caption{Exact proved integer lower bounds on $C(t)$ for $2 \le t \le 40$: exact value $C(2) = 1$, deterministic blow-up bound $2 t - 2$ ($t \ge 3$), dyadic bound ($t \ge 16$), and golden-ratio bound ($t \ge 18$), with a slope-$\log \ph$ reference guide.}
+\label{fig:bounds}
+\end{figure}
+
+\section{Counting subdivisions in random bipartite hosts}\label{sec:counting}
+
+\begin{lemma}[Bipartition size of a proper subdivision]\label{lem:parts}
+Let $t \ge 3$, and let $S$ be a bipartite proper subdivision of $K_t$ with bipartition $(A, B)$ and order $|S| = k$. If $x$ of the $t$ branch vertices lie in $A$, then
+\[
+|A| \ge x + \binom{t - x}{2} + x(t - x), \qquad |B| \ge t - x + \binom{x}{2} + x(t - x).
+\]
+Consequently $|A|, |B| \ge t$, and hence $|A||B| \ge t(k - t)$.
+\end{lemma}
+
+\begin{proof}
+Each of the $\binom{t - x}{2}$ branch paths joining two branch vertices in $B$ has even length at least $2$ and therefore contains at least one internal vertex in $A$. Each of the $x(t - x)$ branch paths joining $A$ to $B$ has odd length at least $3$ (since the subdivision is proper) and therefore contains at least one internal vertex in $A$ and one in $B$. Disjointness of path interiors yields the bound for $|A|$, and swapping parts yields $|B|$. As a function of $x \in [0, t]$, $f(x) = \binom{t}{2} + x - \binom{x}{2}$ is concave with endpoints $f(0) = \binom{t}{2} \ge t$ ($t \ge 3$) and $f(t) = t$, proving $|A|, |B| \ge t$. Finally, $|A||B| - t(k - t) = (|A| - t)(|B| - t) \ge 0$.
+\end{proof}
+
+\begin{lemma}[First-moment bounds in $G(m, m, p)$]\label{lem:prob}
+Let $t \ge 3$, $m \ge t$, and $0 < p \le 1/2$. Put $q = 1 - p$, $k_0 = k_0(t)$, and $r = 4 m q^t$. If $r < 1$, then for $G \sim G(m, m, p)$,
+\begin{align}
+\Pr(G \text{ contains } K_{t, t}) &\le \binom{m}{t}^2 p^{t^2}, \label{eq:Kprob} \\
+\Pr(G \text{ contains an induced proper subdivision of } K_t) &\le \frac{q^{-t^2} r^{k_0}}{1 - r}. \label{eq:Sprob}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Every copy of $K_{t, t}$ in $G(m, m, p)$ picks $t$ vertices in each host part and requires all $t^2$ edges, giving~\eqref{eq:Kprob}.
+
+For~\eqref{eq:Sprob}, fix $k \ge k_0$. Label the $t$ branch vertices, order and orient the $\binom{t}{2}$ branch pairs, and record the positive internal-vertex counts along each branch path, summing to $k - t$; there are $\binom{k - t - 1}{\binom{t}{2} - 1} \le 2^k$ such compositions. Placing the $k$ ordered vertices injectively into the $2 m$ host vertices admits at most $(2 m)^k$ embeddings. Any embedding incompatible with the host bipartition has probability $0$; otherwise let $a, b$ be its part sizes and $e_S$ its edge count. Since $p \le q$, the probability that all $a b$ cross pairs match the induced subdivision is $p^{e_S} q^{a b - e_S} \le q^{a b} \le q^{t(k - t)}$ by Lemma~\ref{lem:parts}. Hence order-$k$ subdivisions contribute at most $(2 m)^k 2^k q^{t(k - t)} = q^{-t^2} r^k$; summing over all $k \ge k_0$ gives~\eqref{eq:Sprob}.
+\end{proof}
+
+For minimum degree, the standard multiplicative Chernoff bound for $X \sim \operatorname{Bin}(m, p)$ with mean $\mu = m p$ gives, for every $0 < \eta < 1$,
+\begin{equation}\label{eq:chernoff}
+\Pr\bigl(X \le (1 - \eta)\mu\bigr) \le \exp(-\eta^2 \mu / 2),
+\end{equation}
+obtained via Markov's inequality on $e^{-s X}$ at $s = -\log(1 - \eta)$ and $\eta + (1 - \eta)\log(1 - \eta) \ge \eta^2 / 2$.
+
+\section{Proofs of Theorems~\ref{thm:golden} and~\ref{thm:binary}}\label{sec:exp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:golden}]
+Consider $G \sim G(m, m, p)$ with $p = \ph^{-2}$, $q = \ph^{-1}$ ($p + q = 1$, $3/8 < p < 1/2$), and $m = \lfloor \ph^t / 16 \rfloor$. For $t \ge 18$, we have $m \ge 361$ and $m \ge t$ (since $\ph^{18} / 16 > 361 > 19$ and $\ph > (t + 2) / (t + 1)$).
+
+By~\eqref{eq:Kprob}, the biclique probability is at most
+\[
+B_K \le m^{2 t} p^{t^2} \le (\ph^t / 16)^{2 t} \ph^{-2 t^2} = 16^{-2 t} < \frac{1}{4}.
+\]
+Next, $r = 4 m q^t \le 4(\ph^t / 16)\ph^{-t} = 1/4$, so~\eqref{eq:Sprob} bounds the induced-subdivision probability by
+\[
+B_S = \frac{4}{3} \ph^{t^2} 4^{-t - t(t - 1)/2} = \frac{4}{3}\Bigl(\frac{\ph}{2}\Bigr)^{t^2} 2^{-t} < \frac{1}{4},
+\]
+as $\ph < 2$ and $\frac{4}{3} 2^{-t} < 1/4$ for $t \ge 3$. Finally, applying~\eqref{eq:chernoff} with $\eta = 1/2$ and a union bound over all $2 m$ vertices gives
+\[
+B_D = 2 m e^{-p m / 8} \le 2 m e^{-3 m / 64} < \frac{1}{4},
+\]
+because $u \mapsto 2 u e^{-3 u / 64}$ decreases for $u > 64 / 3$, $m \ge 361$, and $3 \cdot 361 / 64 > 16$, so $2 m e^{-3 m / 64} < 722 / 2^{16} < 1/4$. Thus $U = B_K + B_S + B_D < 3/4$, guaranteeing a graph $G \in \C_t$ with $\loc(G) = \delta(G) \ge \lceil p m / 2 \rceil = \lceil m / (2 \ph^2) \rceil$ by~\eqref{eq:biplocal}. Taking $t$th roots gives $\liminf_{t \to \infty} C(t)^{1 / t} \ge \ph$, ruling out any polynomial bound $A t^d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Take $p = q = 1/2$ and $m = t 2^{\lfloor t / 2 \rfloor - 2}$ ($t \ge 16$, so $m \ge 1024$). By $\binom{m}{t} \le (e m / t)^t$ and $m / t \le 2^{t / 2} / 4$,~\eqref{eq:Kprob} gives
+\[
+B_K \le (e m / t)^{2 t} 2^{-t^2} \le (e / 4)^{2 t} < (3 / 4)^{2 t} < \frac{1}{4}.
+\]
+Furthermore, $r = 4 m 2^{-t} = t 2^{-\lceil t / 2 \rceil} \le 1/16$ (evaluating to $1/16$ at $t = 16$, $17/512$ at $t = 17$, and decreasing by $(t + 2) / (2 t) < 1$ along each parity), so~\eqref{eq:Sprob} yields
+\[
+B_S \le \frac{16}{15} 2^{t^2 - 4 k_0} = \frac{16}{15} 2^{-t^2 - 2 t} < \frac{1}{4}.
+\]
+Applying~\eqref{eq:chernoff} with $\eta = 1/3$ (threshold $m / 3 = (1 - 1/3)(m / 2)$) gives
+\[
+B_D = 2 m e^{-m / 36} \le 2048 e^{-1024 / 36} < \frac{2048}{2^{28}} < \frac{1}{4}.
+\]
+Again $U = B_K + B_S + B_D < 3/4$, yielding $G \in \C_t$ with $\loc(G) = \delta(G) \ge \lceil m / 3 \rceil = \lceil t 2^{\lfloor t / 2 \rfloor} / 12 \rceil$.
+\end{proof}
+
+Figure~\ref{fig:margin} displays the bad-event bounds $B_K, B_S, B_D, U$ and the exact crossover between the dyadic and golden-ratio bounds (the golden-ratio bound strictly exceeds the dyadic bound at $t = 41$ and all $t \ge 43$, with a brief parity dip at $t = 42$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_alteration_margin_and_crossing.pdf}
+\caption{Explicit bad-event bounds and comparison for $16 \le t \le 50$ (golden-ratio from $t = 18$). (a) Decimal-digit margins $-\log_{10}(4 B_i) > 0$. (b) Normalized total bad-event bound $\log_{10}(4 U)$. (c) Ratio of golden-ratio to dyadic lower bounds, highlighting the crossover at $t = 41$ and $t \ge 43$.}
+\label{fig:margin}
+\end{figure}
+
+\section{Small parameters, clique blow-ups, and verification}\label{sec:small}
+
+\begin{proposition}[Exact $t = 2$ value and deterministic $C_5$ blow-ups]\label{prop:small}
+We have $C(2) = 1$, and $C(t) \ge 2 t - 2$ for every integer $t \ge 3$.
+\end{proposition}
+
+\begin{proof}
+For $t = 2$, an induced proper subdivision of $K_2$ is an induced path on at least $3$ vertices, so $\C_2$ consists precisely of $P_3$-free graphs (disjoint unions of cliques), which automatically avoid $K_{2, 2}$ and satisfy $\loc(G) \le 1$, attained by $K_2$.
+
+For $t \ge 3$, let $B_r$ ($r = t - 1$) be obtained from $C_5$ by replacing each vertex with an independent set of size $r$ and joining adjacent blocks completely. Every neighborhood is a disjoint union of two anticomplete $r$-element independent sets, so $\loc(B_r) = 2 r = 2 t - 2$. Any independent set of size $t = r + 1$ meets at least two blocks, hence exactly two nonadjacent blocks (as $\alpha(C_5) = 2$), whose common neighbors lie in the unique intervening block of size $r < t$; thus $B_r$ has no induced $K_{t, t}$. Because vertices in the same block have identical open neighborhoods, no induced cycle of length at least $5$ can contain two vertices from the same block (otherwise those two vertices would share their two cycle neighbors, forming a $C_4$); hence $B_r$ has no induced cycle of length at least $6$, whereas every proper subdivision of $K_t$ ($t \ge 3$) contains an induced cycle of length at least $6$. Thus $B_r \in \C_t$.
+\end{proof}
+
+\begin{proposition}[Clique-blow-up invariance]\label{prop:blowup}
+Let $t \ge 2$ and $G \in \C_t$. Replacing each vertex of $G$ by a nonempty clique and each edge by a complete join yields a graph $G' \in \C_t$; if $G$ has no isolated vertices, then $\loc(G') = \loc(G)$.
+\end{proposition}
+
+\begin{proof}
+Two vertices in the same replacement clique are adjacent with identical closed neighborhoods in any induced subgraph containing both. Neither $K_{t, t}$ nor a proper subdivision of $K_t$ (which is connected, triangle-free, and on at least $3$ vertices) admits such a true-twin pair. Thus any induced forbidden subgraph in $G'$ meets each replacement clique in at most one vertex and projects to an induced forbidden subgraph in $G$. For any vertex $u$ in the clique replacing $v$, an independent subset of $N_{G'}(u)$ either picks a single vertex from $u$'s own clique (size $1$) or picks at most one vertex from each neighbor clique (maximum size $\alpha(G[N_G(v)])$); when $v$ is non-isolated, $\alpha(G[N_G(v)]) \ge 1$, preserving $\loc$.
+\end{proof}
+
+Two standalone Python scripts archived in the public repository verify the small-order witnesses, exhaustive atlas counts, and probability inequalities (strictly as numerical corroboration, not as proofs of the universal theorems): \texttt{explore.py} and \texttt{audit.py} independently inspect all 1,252 nonempty unlabeled simple graphs of order at most $7$ (confirming the exact distribution of $\loc$ in Figure~\ref{fig:small}), test all $2^9 = 512$ realizations of $G(3, 3, 1/2)$, check explicit proper-subdivision part sizes for $3 \le t \le 8$, and verify the exact Lucas-number floors $\lfloor \ph^t / 16 \rfloor = \lfloor (L_t - \mathbf{1}_{t\text{ even}}) / 16 \rfloor$ and bad-event bounds through $t = 10{,}000$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_small_t_witnesses_and_enumeration.pdf}
+\caption{Small-$t$ witnesses and exhaustive order-$\le 7$ enumeration. (a) $K_2$ attaining $C(2) = 1$. (b) Ten-vertex $C_5$ blow-up $B_2 \in \C_3$ with $\loc(B_2) = 4$. (c) $C_5[K_2]$ illustrating Proposition~\ref{prop:blowup}. (d) Exact distribution of $\loc(G)$ across all 1,252 unlabeled simple graphs of orders $1 \le |V(G)| \le 7$.}
+\label{fig:small}
+\end{figure}
+
+The central question—whether $C(t)$ is finite for $t = 3$ and for general $t \ge 3$—remains open, as does determining the optimal exponential base (if $C(t) < \infty$).
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the induced-subdivision degree-boundedness program of D.~K\"uhn and D.~Osthus~\cite{KO2004} and A.~Gir\~ao and Z.~Hunter~\cite{GH2025}, together with Problem~4 of the 2026 Barbados Graph Theory Workshop~\cite{Barbados2026}. Quantitative refinements appear in~\cite{HMST2025,HMMS2026}, and related degeneracy and coloring context appears in~\cite{DM2024,BonamyDeg2021,BonamyColor2018} as well as~\cite{DI2022,CSSS2020}. While the problem and general random-graph lower-bound techniques appeared in earlier literature, the explicit bipartite subdivision-counting analysis (Lemmas~\ref{lem:parts}--\ref{lem:prob}), the explicit golden-ratio and dyadic lower bounds for all $t \ge 18$ and $t \ge 16$ (Theorems~\ref{thm:golden}--\ref{thm:binary}), the exact $t = 2$ and $C_5$ blow-up bounds (Proposition~\ref{prop:small}), and clique-blow-up invariance (Proposition~\ref{prop:blowup}) are proved in full here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/stability-degeneracy-exponential-lower-bounds}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{verify\_independent.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{Barbados2026,KO2004,GH2025}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample and small-case construction (including checking $B_2 \in \C_3$ and ruling out $C(3) \le 3$), NetworkX and exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as restricting subdivision counts to fixed path lengths or conflating induced with non-induced subgraphs) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles, workshop problem lists, and pinned arXiv versions), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using exact integer arithmetic, Lucas-number identities, 100-digit decimal checks, and graph-isomorphism oracles across 1252 cases of unlabeled simple graphs ($n \le 7$, $1 \le t \le 4$), all 512 outcomes of $G(3, 3, 1/2)$, and 9985 parameter checks of bad-event bounds ($16 \le t \le 10000$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{Barbados2026}
+J.~Codsi (collector),
+\emph{Open Problems for the 2026 Barbados Graph Theory Workshop},
+Problem~4 (M.~Chudnovsky), p.~2,
+\url{https://web.math.princeton.edu/~pds/barbados26/problems.pdf}, 2026.
+
+\bibitem{KO2004}
+D.~K\"uhn and D.~Osthus,
+\emph{Induced subdivisions in $K_{s, s}$-free graphs of large average degree},
+Combinatorica \textbf{24} (2004), 287--304.
+
+\bibitem{GH2025}
+A.~Gir\~ao and Z.~Hunter,
+\emph{Induced subdivisions in $K_{s, s}$-free graphs with polynomial average degree},
+Int. Math. Res. Not. IMRN \textbf{2025} (2025), no.~4, rnaf025,
+\href{https://doi.org/10.1093/imrn/rnaf025}{doi:10.1093/imrn/rnaf025}, arXiv:2310.18452v3.
+
+\bibitem{HMST2025}
+Z.~Hunter, A.~Milojevi\'c, B.~Sudakov, and I.~Tomon,
+\emph{K\H{o}v\'ari--S\'os--Tur\'an theorem for hereditary families},
+J. Combin. Theory Ser. B \textbf{172} (2025), 168--197,
+\href{https://doi.org/10.1016/j.jctb.2024.12.009}{doi:10.1016/j.jctb.2024.12.009}.
+
+\bibitem{HMMS2026}
+Z.~Hunter, A.~Milojevi\'c, P.~Morawski, and B.~Sudakov,
+\emph{Nearly tight bounds for induced subdivisions},
+arXiv:2607.06444v1, July 2026.
+
+\bibitem{DM2024}
+X.~Du and R.~McCarty,
+\emph{A survey of degree-boundedness},
+arXiv:2403.05737v2, November 2024.
+
+\bibitem{BonamyDeg2021}
+M.~Bonamy, N.~Bousquet, M.~Pilipczuk, P.~Rzążewski, S.~Thomass\'e, and B.~Walczak,
+\emph{Degeneracy of $P_t$-free and $C_{\ge t}$-free graphs with no large complete bipartite subgraphs},
+arXiv:2012.03686v2, October 2021.
+
+\bibitem{BonamyColor2018}
+M.~Bonamy, T.~Perrett, and L.~Postle,
+\emph{Colouring graphs with sparse neighbourhoods: bounds and applications},
+arXiv:1810.06704v1, October 2018.
+
+\bibitem{DI2022}
+E.~Davies and F.~Illingworth,
+\emph{The chi-Ramsey problem for triangle-free graphs},
+arXiv:2107.12288v2, January 2022.
+
+\bibitem{CSSS2020}
+M.~Chudnovsky, A.~Scott, P.~Seymour, and S.~Spirkl,
+\emph{Pure pairs. II. Excluding all subdivisions of a graph},
+arXiv:1804.01060v2, June 2020.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
