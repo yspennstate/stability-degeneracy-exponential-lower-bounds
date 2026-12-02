@@ -1,6 +1,6 @@
 # Exponential lower bounds for the stability version of degeneracy
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 For the class $\mathcal{C}_t$ of nonempty simple graphs with no induced $K_{t, t}$ and no induced proper subdivision of $K_t$, define $C(t) = \sup_{G \in \mathcal{C}_t} \min_v \alpha(G[N(v)])$. We prove:
