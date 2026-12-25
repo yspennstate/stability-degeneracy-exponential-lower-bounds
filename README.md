@@ -1,5 +1,7 @@
 # Exponential lower bounds for the stability version of degeneracy
 
+Zenodo: [doi:10.5281/zenodo.24726582](https://doi.org/10.5281/zenodo.24726582) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
