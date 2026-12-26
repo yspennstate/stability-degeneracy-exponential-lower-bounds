@@ -11,7 +11,7 @@ For the class $\mathcal{C}_t$ of nonempty simple graphs with no induced $K_{t, t
 - **Small parameters and structural invariance:** $C(2) = 1$, $C(t) \ge 2 t - 2$ for $t \ge 3$ via $C_5$ independent blow-ups, and clique-blow-up invariance of $\mathcal{C}_t$ and $\ell(G)$.
 
 ## Contents
-- `main.tex`, `main.pdf` — manuscript source and compiled PDF
+- `main.tex`, [`main.pdf`](main.pdf) — manuscript source and compiled PDF
 - `figures/` — three vector PDF figures
 - `explore.py`, `audit.py`, `verify_independent.py` — standalone exact-arithmetic, isomorphism-oracle, and 1,252-graph atlas verification scripts
 - `LICENSE`, `SHA256SUMS`
